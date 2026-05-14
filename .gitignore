@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+
+# Forensic Data / Media Files
+data/
+*.mp4
+*.mov
+*.wav
+*.jpg
+*.png
+
+# Environment
+.env
+.DS_Store

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+opencv-python
+torch
+torchvision
+librosa
+numpy
+scipy
+mediapipe
