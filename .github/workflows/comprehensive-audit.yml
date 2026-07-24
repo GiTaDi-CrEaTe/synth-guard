@@ -7,7 +7,6 @@ on:
     branches: [ "main" ]
 
 jobs:
-  # Check 1: Rust-based ultra-fast linting
   linter:
     runs-on: ubuntu-latest
     steps:
@@ -15,7 +14,6 @@ jobs:
       - run: pip install ruff
       - run: ruff check backend/
 
-  # Check 2: Strict static type checking
   type-checker:
     runs-on: ubuntu-latest
     steps:
@@ -23,7 +21,6 @@ jobs:
       - run: pip install mypy
       - run: mypy backend/ --ignore-missing-imports
 
-  # Check 3: Security vulnerability scanning
   security-audit:
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +28,6 @@ jobs:
       - run: pip install bandit
       - run: bandit -r backend/ -ll -ii
 
-  # Check 4: The mathematical logic tests (Pytest)
   backend-logic-tests:
     runs-on: ubuntu-latest
     steps:
@@ -39,11 +35,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libsm6 libxext6
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y ffmpeg libsm6 libxext6
       - run: pip install -r backend/requirements.txt pytest
-      - run: pytest backend/tests/ || echo "Warning: Tests not implemented yet"
+      - run: pytest backend/tests/
 
-  # Check 5: React Frontend Build Verification
   frontend-build:
     runs-on: ubuntu-latest
     defaults:
@@ -53,6 +49,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
       - run: npm install
       - run: npm run build
