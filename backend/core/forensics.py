@@ -1,8 +1,9 @@
 import cv2
 import numpy as np
-from scipy.fftpack import dct
-from hachoir.parser import createParser
 from hachoir.metadata import extractMetadata
+from hachoir.parser import createParser
+from scipy.fftpack import dct
+
 
 class ForensicEngine:
     def __init__(self):

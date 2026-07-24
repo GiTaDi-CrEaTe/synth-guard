@@ -1,9 +1,10 @@
-from fastapi import FastAPI, UploadFile, File
-from fastapi.middleware.cors import CORSMiddleware
+import os
 import shutil
 import uuid
-import os
+
 from core.processor import VideoDemolisher
+from fastapi import FastAPI, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="SYNTH-GUARD Forensic Engine")
 
@@ -19,7 +20,7 @@ UPLOAD_DIR = "data/uploads"
 PROCESSED_DIR = "data/processed"
 
 @app.post("/analyze")
-async def analyze_video(file: UploadFile = File(...)):
+def analyze_video(file: UploadFile ):
     session_id = str(uuid.uuid4())
     os.makedirs(PROCESSED_DIR, exist_ok=True)
     os.makedirs(UPLOAD_DIR, exist_ok=True)

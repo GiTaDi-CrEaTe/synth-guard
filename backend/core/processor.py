@@ -1,6 +1,9 @@
-import cv2
 import os
+
+import cv2
+
 from .forensics import ForensicEngine
+
 
 class VideoDemolisher:
     def __init__(self, upload_path, output_dir):
