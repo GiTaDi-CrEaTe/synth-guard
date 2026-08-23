@@ -1,0 +1,27 @@
+[project]
+name = "synth-guard"
+version = "1.0.0"
+description = "High-Performance Multi-Modal Deepfake & Synthetic Media Forensic Engine"
+readme = "README.md"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["backend/tests"]
+pythonpath = ["backend", "."]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "C4", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+check_untyped_defs = true
