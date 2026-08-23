@@ -2,9 +2,9 @@ fastapi
 uvicorn
 python-multipart
 opencv-python
-torch
-torchvision
-librosa
-numpy
 scipy
-mediapipe
+numpy
+librosa
+soundfile
+hachoir
+imageio-ffmpeg
