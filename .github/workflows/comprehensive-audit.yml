@@ -11,20 +11,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - run: pip install ruff
-      - run: ruff check backend/
+      - run: ruff check .
 
   type-checker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install mypy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install mypy -r backend/requirements.txt
       - run: mypy backend/ --ignore-missing-imports
 
   security-audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - run: pip install bandit
       - run: bandit -r backend/ -ll -ii
 
@@ -37,8 +46,8 @@ jobs:
           python-version: "3.13"
       - run: sudo apt-get update
       - run: sudo apt-get install -y ffmpeg libsm6 libxext6
-      - run: pip install -r backend/requirements.txt pytest
-      - run: pytest backend/tests/
+      - run: pip install -r backend/requirements.txt pytest httpx
+      - run: pytest
 
   frontend-build:
     runs-on: ubuntu-latest
@@ -50,5 +59,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: npm install
+      - run: npm ci
+      - run: npm run lint
       - run: npm run build
