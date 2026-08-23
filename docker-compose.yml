@@ -1,0 +1,27 @@
+services:
+  synth-guard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: synth-guard-engine
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - MAX_UPLOAD_SIZE_MB=100
+      - CORS_ORIGINS=*
+      - LOG_LEVEL=INFO
+    volumes:
+      - synth-guard-uploads:/app/backend/data/uploads
+      - synth-guard-processed:/app/backend/data/processed
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\" || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  synth-guard-uploads:
+  synth-guard-processed:
