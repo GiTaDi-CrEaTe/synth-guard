@@ -9,14 +9,14 @@
 
 ---
 
-[![SYNTH-GUARD Master Audit](https://github.com/GiTaDi-CrEaTe/synth-guard/actions/workflows/comprehensive-audit.yml/badge.svg?branch=main)](https://github.com/GiTaDi-CrEaTe/synth-guard/actions/workflows/comprehensive-audit.yml)
+[![SYNTH-GUARD Main Wheel](https://github.com/GiTaDi-CrEaTe/synth-guard/actions/workflows/comprehensive-audit.yml/badge.svg?branch=main)](https://github.com/GiTaDi-CrEaTe/synth-guard/actions/workflows/comprehensive-audit.yml)
 [![SYNTH-GUARD Backend](https://github.com/GiTaDi-CrEaTe/synth-guard/actions/workflows/python-backend.yml/badge.svg?branch=main)](https://github.com/GiTaDi-CrEaTe/synth-guard/actions/workflows/python-backend.yml)
 
 **SYNTH-GUARD** is an enterprise-grade multimedia forensic engine designed to detect synthetic media, AI-generated deepfakes, and voice clones. Rejecting heuristic visual checks, it targets the underlying mathematical, physical, and biological inconsistencies left behind by generative networks (GANs, Diffusion models, Neural Vocoders) across video and audio containers.
 
 ---
 
-## ⚙️ Forensic Modalities & Mathematical Bases
+## Forensic Modalities & Mathematical Bases
 
 The forensic pipeline computes a deterministic aggregate risk score across five independent signal domains:
 
@@ -28,7 +28,7 @@ The forensic pipeline computes a deterministic aggregate risk score across five 
 
 ---
 
-## 🚀 Performance Benchmarks (Edge & Server Inference)
+## Performance Benchmarks (Edge & Server Inference)
 
 | Component | Target Artifact | Average Latency | Complexity |
 | :--- | :--- | :--- | :--- |
@@ -42,7 +42,7 @@ The forensic pipeline computes a deterministic aggregate risk score across five 
 
 ---
 
-## 💻 Architecture & Tech Stack
+## Architecture & Tech Stack
 
 * **Signal Processing & Math:** `NumPy`, `SciPy`, `OpenCV`, `Librosa`, `SoundFile`, `ImageIO-FFmpeg`, `Hachoir`
 * **API Framework:** `FastAPI`, `Uvicorn`, `Pydantic`
@@ -52,7 +52,7 @@ The forensic pipeline computes a deterministic aggregate risk score across five 
 
 ---
 
-## 🐳 Quick Start with Docker (Production Ready)
+## Quick Start with Docker (Production Ready)
 
 Run the full production stack with a single command:
 
@@ -64,7 +64,7 @@ The unified dashboard and forensic API will be available at `http://localhost:80
 
 ---
 
-## 🛠️ Local Development & Deployment
+## Local Development & Deployment
 
 ### 1. Backend Setup (FastAPI)
 Python 3.13+ is required.
@@ -97,7 +97,7 @@ python generate_audio_test.py    # Generates audio_test.mp4 (Vocoder phase flatn
 
 ---
 
-## 🧪 Comprehensive Verification Suite
+## Comprehensive Verification Suite
 
 Run all static analysis, security audits, and mathematical unit tests:
 
@@ -122,7 +122,7 @@ npm run build
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 ### Health Check
 ```http
@@ -148,5 +148,5 @@ Body: file=@video.mp4
 
 ---
 
-## 📜 License
+## License
 Distributed under the MIT License. ISO/IEC 27037 Digital Forensics Protocol Compliant.
