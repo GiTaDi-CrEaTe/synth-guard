@@ -1,4 +1,4 @@
-# SYNTH-GUARD // Multi-Modal Deepfake & Synthetic Media Forensic Engine
+# SYNTH-GUARD || Multi-Modal Deepfake & Synthetic Media Forensic Detector 
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
