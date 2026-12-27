@@ -52,9 +52,9 @@ The forensic pipeline computes a deterministic aggregate risk score across five 
 
 ---
 
-## Quick Start with Docker (Production Ready)
+## Quick Start with Docker 
 
-Run the full production stack with a single command:
+Run the full stack with a single command:
 
 ```bash
 docker compose up --build
